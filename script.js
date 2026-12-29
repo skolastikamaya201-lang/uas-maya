@@ -94,3 +94,8 @@ backBtn.addEventListener("click", () => {
 
   switchScreen(revealSection, surveySection);
 });
+["./assets/karakter-natal.png", "./assets/kado-tertutup.png", "./assets/kado-terbuka.png"].forEach((src) => {
+  const img = new Image();
+  img.src = src;
+  if (img.decode) img.decode().catch(() => {});
+});
