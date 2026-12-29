@@ -1,6 +1,5 @@
-
 const BRI_CONFIG = {
-  accountNumber: "0274-0101-2263-538",
+  accountNumber: "0274_0101_2263_538",
   accountHolder: "A.N. SKOLASTIKA_MAYA_NIO",
 };
 
@@ -13,8 +12,10 @@ const nameInput = document.getElementById("respondent-name");
 const nameField = nameInput.closest(".field");
 
 const greetingTitle = document.getElementById("greeting-title");
-const modusText = document.getElementById("modus-text");
 const openGiftBtn = document.getElementById("open-gift-btn");
+
+const giftPopup = document.getElementById("gift-popup");
+const popupDear = document.getElementById("popup-dear");
 
 const accountNumberEl = document.getElementById("account-number");
 const accountHolderEl = document.getElementById("account-holder");
@@ -34,7 +35,7 @@ function switchScreen(fromEl, toEl) {
   toEl.classList.remove("is-hidden");
   toEl.classList.add("is-active");
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 surveyForm.addEventListener("submit", (event) => {
@@ -58,21 +59,22 @@ surveyForm.addEventListener("submit", (event) => {
 });
 
 nameInput.addEventListener("input", () => {
-  if (nameInput.value.trim()) {
-    nameField.classList.remove("has-error");
-  }
+  if (nameInput.value.trim()) nameField.classList.remove("has-error");
 });
 
 openGiftBtn.addEventListener("click", () => {
-  modusText.textContent = `dear ${currentName}, tulung lah adikmu yang cantik, imut dan lucuk ini, lagi butuh duwit🫰`;
+  popupDear.textContent = `Dear ${currentName}`;
   copyStatusEl.textContent = "";
 
   switchScreen(greetingSection, revealSection);
+
+  giftPopup.classList.remove("is-popping");
+  void giftPopup.offsetWidth;
+  giftPopup.classList.add("is-popping");
 });
 
 copyBtn.addEventListener("click", async () => {
-  const rawNumber = BRI_CONFIG.accountNumber.replaceAll("-", "").trim();
-
+  const rawNumber = BRI_CONFIG.accountNumber.replaceAll("_", "").trim();
   try {
     await navigator.clipboard.writeText(rawNumber);
     copyStatusEl.textContent = "Nomor rekening berhasil disalin!";
@@ -85,6 +87,7 @@ backBtn.addEventListener("click", () => {
   surveyForm.reset();
   currentName = "";
   copyStatusEl.textContent = "";
+  giftPopup.classList.remove("is-popping");
 
   document.body.classList.remove("mode-festive");
   document.body.classList.add("mode-survey");
