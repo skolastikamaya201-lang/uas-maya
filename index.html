@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuesioner Evaluasi Penggunaan AI - UAS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="mode-survey">
+  <div class="ambient-layer" aria-hidden="true"></div>
+
+  <main class="viewport">
+    <!-- TAHAP 1: PENYAMARAN KUESIONER UAS -->
+    <section id="step-survey" class="card survey-card is-active" aria-label="Kuesioner UAS">
+      <div class="survey-badge">FORMULIR AKADEMIK • PROYEK UAS</div>
+      <h1>Survei Pengaruh Penggunaan AI</h1>
+      <p class="survey-subtitle">
+        Mohon luangkan waktu ±1 menit untuk mengisi kuesioner singkat ini demi kelengkapan data analisis mata kuliah.
+      </p>
+
+      <form id="survey-form" novalidate>
+        <div class="field">
+          <label for="respondent-name">1. Nama Lengkap / Panggilan <span class="req">*</span></label>
+          <input
+            type="text"
+            id="respondent-name"
+            name="name"
+            placeholder="Contoh: Kak Budi"
+            autocomplete="name"
+            required
+          />
+          <small class="error-msg" id="name-error">Isi nama dulu ya, buat keperluan rekap data.</small>
+        </div>
+
+        <div class="field">
+          <label>2. Seberapa sering AI membantu produktivitas harian Anda? <span class="req">*</span></label>
+          <div class="options">
+            <label class="option"><input type="radio" name="q1" value="jarang" required /> Jarang</label>
+            <label class="option"><input type="radio" name="q1" value="kadang" /> Kadang-kadang</label>
+            <label class="option"><input type="radio" name="q1" value="sering" /> Sangat sering</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>3. Menurut Anda, apa dampak terbesar AI pada kualitas kerja/tugas? <span class="req">*</span></label>
+          <div class="options">
+            <label class="option"><input type="radio" name="q2" value="cepat" required /> Lebih cepat selesai</label>
+            <label class="option"><input type="radio" name="q2" value="ide" /> Membantu cari ide</label>
+            <label class="option"><input type="radio" name="q2" value="bikin-lupa-gajian" /> Bikin lupa tanggal gajian</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>4. Persetujuan publikasi hasil rekap anonim <span class="req">*</span></label>
+          <div class="options">
+            <label class="option"><input type="radio" name="q3" value="setuju" required /> Setuju</label>
+            <label class="option"><input type="radio" name="q3" value="wajib-setuju" /> Setuju dengan syarat ada plot twist</label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">Kirim Jawaban</button>
+      </form>
+    </section>
+
+    <!-- TAHAP 2: PLOT TWIST NATAL & TAHUN BARU -->
+    <section id="step-greeting" class="card fest-card" aria-label="Ucapan Natal dan Tahun Baru">
+      <div class="fest-tag">PLOT TWIST • EDISI AKHIR TAHUN</div>
+
+      <div class="character-wrap">
+        <div class="halo-glow"></div>
+        <img src="assets/karakter-natal.png" alt="Karakter chibi Natal memeluk kado" class="character-img" />
+      </div>
+
+      <h2 id="greeting-title">Halo!</h2>
+
+      <blockquote class="pantun-box">
+        Jalan-jalan ke kota Denpasar,<br />
+        Beli kopi susu sambil nyender manja.<br />
+        Walau Natal telat dan Tahun Baru sebentar,<br />
+        Doaku tulus—tapi dompetku minta dijaga!
+      </blockquote>
+
+      <p class="gift-hint">Tekan kado di bawah ini buat lihat kejutan spesialnya ✨</p>
+
+      <button type="button" id="open-gift-btn" class="gift-button" aria-label="Buka kado Natal">
+        <img src="assets/kado-tertutup.png" alt="Kado Natal tertutup" class="gift-img" />
+        <span class="gift-pulse">Ketuk Kado</span>
+      </button>
+    </section>
+
+    <!-- TAHAP 3: KADO TERBUKA & MODUS REKENING BRI -->
+    <section id="step-reveal" class="card fest-card" aria-label="Isi Kado">
+      <div class="fest-tag">KADO TERBUKA • MISI DARURAT</div>
+
+      <div class="reveal-gift-stage">
+        <div class="burst-glow"></div>
+        <img src="assets/kado-terbuka.png" alt="Kado Natal terbuka dengan kilau emas" class="gift-open-img" />
+      </div>
+
+      <p id="modus-text" class="modus-text"></p>
+
+      <div class="bank-box">
+        <div class="bank-header">
+          <span class="bank-name">BANK BRI</span>
+          <span class="bank-holder" id="account-holder">A.N. NAMA_PEMILIK_REKENING</span>
+        </div>
+
+        <div class="account-row">
+          <code id="account-number" class="account-number">0000-0000-0000-000</code>
+          <button type="button" id="copy-btn" class="btn-copy">Salin</button>
+        </div>
+        <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+      </div>
+
+      <button type="button" id="back-btn" class="btn-ghost">Ulangi dari Kuesioner</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
