@@ -8,6 +8,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
+  <link rel="preload" as="image" href="./assets/karakter-natal.png" />
+  <link rel="preload" as="image" href="./assets/kado-tertutup.png" />
+  <link rel="preload" as="image" href="./assets/kado-terbuka.png" />
 </head>
 <body class="mode-survey">
   <div class="ambient-layer" aria-hidden="true"></div>
@@ -27,7 +30,7 @@
         <div class="survey-badge">FORMULIR AKADEMIK • PROYEK UAS</div>
         <h1>Survei Pengaruh Penggunaan AI</h1>
         <p class="survey-subtitle">
-          Mohon luangkan waktu ±1 menit untuk mengisi kuesioner singkat ini demi kelengkapan data analisis pada Projek UAS.
+          Mohon luangkan waktu ±1 menit untuk mengisi kuesioner singkat ini demi kelengkapan data analisis Projek UAS.
         </p>
 
         <form id="survey-form" novalidate>
@@ -37,7 +40,7 @@
               type="text"
               id="respondent-name"
               name="name"
-              placeholder="Contoh: Maya"
+              placeholder="Contoh: Kak Budi"
               autocomplete="name"
               required
             />
@@ -54,11 +57,11 @@
           </div>
 
           <div class="field">
-            <label>3. Menurut Anda, apa dampak terbesar AI pada kualitas kerja/tugas? <span class="req">*</span></label>
+            <label>3. Menurut Anda, apa dampak terbesar AI pada kualitas kerja, tugas atau kehidupan sehari-hari? <span class="req">*</span></label>
             <div class="options">
               <label class="option"><input type="radio" name="q2" value="cepat" required /> Lebih cepat selesai</label>
-              <label class="option"><input type="radio" name="q2" value="ide" /> Membantu cari ide</label>
-              <label class="option"><input type="radio" name="q2" value="bikin-lupa-gajian" /> Bikin lupa tetang dunia nyata</label>
+              <label class="option"><input type="radio" name="q2" value="ide" /> Membantu mencari ide atau inspirasi</label>
+              <label class="option"><input type="radio" name="q2" value="bikin-lupa-gajian" /> Mempermudah pekerjaan</label>
             </div>
           </div>
 
@@ -76,14 +79,15 @@
 
       <!-- TAHAP 2: PLOT TWIST NATAL & TAHUN BARU -->
       <section id="step-greeting" class="card fest-card is-hidden" aria-label="Ucapan Natal dan Tahun Baru">
-        <div class="fest-tag">PLOT TWIST • EDISI AKHIR TAHUN</div>
+        <div class="fest-tag">PLOT TWIST • EDISI AKHIR TAHUNNYA ANAK KOS</div>
 
         <div class="character-wrap">
           <div class="halo-glow"></div>
-         <img
+          <img
             src="./assets/karakter-natal.png"
             alt="Karakter chibi Natal memeluk kado"
             class="character-img"
+            decoding="async"
           />
         </div>
 
@@ -96,13 +100,14 @@
           Doaku tulus—tapi dompetku minta dijaga!
         </blockquote>
 
-        <p class="gift-hint">Tekan kado di bawah ini buat lihat kejutan spesialnya ✨</p>
+        <p class="gift-hint">Tekan kado di bawah ini untuk lihat kejutan spesialnya ✨</p>
 
         <button type="button" id="open-gift-btn" class="gift-button" aria-label="Buka kado Natal">
           <img
             src="./assets/kado-tertutup.png"
             alt="Kado Natal tertutup"
             class="gift-img"
+            decoding="async"
           />
           <span class="gift-pulse">Ketuk Kado</span>
         </button>
@@ -118,6 +123,7 @@
             src="./assets/kado-terbuka.png"
             alt="Kado Natal terbuka dengan kilau emas"
             class="gift-open-img"
+            decoding="async"
           />
         </div>
 
@@ -126,11 +132,11 @@
         <div class="bank-box">
           <div class="bank-header">
             <span class="bank-name">BANK BRI</span>
-            <span class="bank-holder" id="account-holder">A.N. NAMA_PEMILIK_REKENING</span>
+            <span class="bank-holder" id="account-holder">A.N. SKOLASTIKA_MAYA_NIO</span>
           </div>
 
           <div class="account-row">
-            <code id="account-number" class="account-number">0000-0000-0000-000</code>
+            <code id="account-number" class="account-number">0274_0101_2263_538</code>
             <button type="button" id="copy-btn" class="btn-copy">Salin</button>
           </div>
           <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
@@ -143,7 +149,7 @@
     <footer class="festive-banner festive-bottom">
       <div class="ornament-line">✦ ✧ ✦</div>
       <p class="gold-banner-text">
-        THANKYOUUU, SEMOGA REJEKINYA MAKIN BANYAK, SEBANY BINTANG DI LANGIT
+        THANKYOUUU, SEMOGA REJEKINYA MAKIN BANYAK, SEBANYAK BINTANG DI LANGIT, LOPYOU ALL
       </p>
       <div class="ornament-line">✦ ✧ ❄ ✧ ✦</div>
     </footer>
