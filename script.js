@@ -27,16 +27,14 @@ let currentName = "";
 accountNumberEl.textContent = BRI_CONFIG.accountNumber;
 accountHolderEl.textContent = BRI_CONFIG.accountHolder;
 
-function switchScreen(fromEl, toEl, onAfterSwitch) {
-  fromEl.classList.add("is-leaving");
+function switchScreen(fromEl, toEl) {
   fromEl.classList.remove("is-active");
+  fromEl.classList.add("is-hidden");
 
-  window.setTimeout(() => {
-    fromEl.classList.remove("is-leaving");
-    toEl.classList.add("is-active");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    if (typeof onAfterSwitch === "function") onAfterSwitch();
-  }, 340);
+  toEl.classList.remove("is-hidden");
+  toEl.classList.add("is-active");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 surveyForm.addEventListener("submit", (event) => {
