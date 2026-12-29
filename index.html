@@ -6,7 +6,7 @@
   <title>Kuesioner Evaluasi Penggunaan AI - UAS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <link rel="preload" as="image" href="./assets/karakter-natal.png" />
   <link rel="preload" as="image" href="./assets/kado-tertutup.png" />
@@ -17,11 +17,23 @@
 
   <div class="festive-frame" aria-hidden="false">
     <header class="festive-banner festive-top">
-      <div class="ornament-line">✦ ✧ ❄ ✧ ✦</div>
+      <div class="ornament-cluster" aria-hidden="true">
+        <span class="orn-bauble gold">●</span>
+        <span class="orn-candy">🎄</span>
+        <span class="orn-bauble red">●</span>
+        <span class="orn-star">✦</span>
+        <span class="orn-bauble green">●</span>
+        <span class="orn-bell">🔔</span>
+        <span class="orn-bauble brown">●</span>
+        <span class="orn-star">✦</span>
+        <span class="orn-bauble gold">●</span>
+      </div>
       <p class="gold-banner-text">
-        MARRY CHRISTMAS WAOMUDHA COFFE FAMILLY (WCF) and HAPPY NEW YEAR 2027
+        MERRY CHRISTMAS WAOMUDHA COFFE FAMILLY (WCF) and HAPPY NEW YEAR 2027
       </p>
-      <div class="ornament-line">✦ ✧ ✦</div>
+      <div class="ornament-cluster mini" aria-hidden="true">
+        <span>❄</span><span>✧</span><span>✨</span><span>✧</span><span>❄</span>
+      </div>
     </header>
 
     <main class="viewport">
@@ -87,7 +99,8 @@
             src="./assets/karakter-natal.png"
             alt="Karakter chibi Natal memeluk kado"
             class="character-img"
-            decoding="async"
+            decoding="eager"
+            fetchpriority="high"
           />
         </div>
 
@@ -107,7 +120,7 @@
             src="./assets/kado-tertutup.png"
             alt="Kado Natal tertutup"
             class="gift-img"
-            decoding="async"
+            decoding="eager"
           />
           <span class="gift-pulse">Ketuk Kado</span>
         </button>
@@ -115,19 +128,28 @@
 
       <!-- TAHAP 3: KADO TERBUKA & MODUS REKENING BRI -->
       <section id="step-reveal" class="card fest-card is-hidden" aria-label="Isi Kado">
-        <div class="fest-tag">KADO TERBUKA • MISI DARURAT</div>
+        <div class="fest-tag">KADO TERBUKA • MISI DARURAT (MEMBANTU ADIK CANTIK KALIAN)</div>
 
         <div class="reveal-gift-stage">
           <div class="burst-glow"></div>
+
+          <!-- Pop-up teks yang meluncur keluar dari kado -->
+          <div id="gift-popup" class="popup-callout" aria-live="polite">
+            <div class="popup-dear" id="popup-dear">Dear ...</div>
+            <p class="popup-body">
+              Tulunglah adikmu yang cantik, imut dan lucuk ini, lagi butuh duwit. Minta THRnya dungs
+              <span class="saranghae-badge" title="Saranghae">🫶 saranghae</span>
+            </p>
+            <p class="popup-transfer">Transfer ke Nomor Rekening biasanya nih. Hehe</p>
+          </div>
+
           <img
             src="./assets/kado-terbuka.png"
             alt="Kado Natal terbuka dengan kilau emas"
             class="gift-open-img"
-            decoding="async"
+            decoding="eager"
           />
         </div>
-
-        <p id="modus-text" class="modus-text"></p>
 
         <div class="bank-box">
           <div class="bank-header">
@@ -142,16 +164,27 @@
           <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
         </div>
 
-        <button type="button" id="back-btn" class="btn-ghost">Ulangi dari Kuesioner</button>
+        <button type="button" id="back-btn" class="btn-ghost">Ulangi Kuesioner</button>
       </section>
     </main>
 
     <footer class="festive-banner festive-bottom">
-      <div class="ornament-line">✦ ✧ ✦</div>
+      <div class="ornament-cluster mini" aria-hidden="true">
+        <span>❄</span><span>✧</span><span>✨</span><span>✧</span><span>❄</span>
+      </div>
       <p class="gold-banner-text">
         THANKYOUUU, SEMOGA REJEKINYA MAKIN BANYAK, SEBANYAK BINTANG DI LANGIT, LOPYOU ALL
       </p>
-      <div class="ornament-line">✦ ✧ ❄ ✧ ✦</div>
+      <div class="ornament-cluster" aria-hidden="true">
+        <span class="orn-bauble gold">●</span>
+        <span class="orn-bauble red">●</span>
+        <span class="orn-bell">🔔</span>
+        <span class="orn-bauble green">●</span>
+        <span class="orn-candy">🎄</span>
+        <span class="orn-bauble brown">●</span>
+        <span class="orn-star">✦</span>
+        <span class="orn-bauble gold">●</span>
+      </div>
     </footer>
   </div>
 
